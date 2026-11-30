@@ -199,7 +199,11 @@
     background: transparent;
     perspective: 1200px;
     cursor: pointer;
+    overflow: visible;
+    transition: transform 0.3s ease, filter 0.3s ease;
 }
+
+/* CONTENIDO INTERIOR */
 
 .tarjeta-interior {
     position: absolute;
@@ -210,9 +214,13 @@
     transition: transform 0.8s ease;
 }
 
+/* GIRO */
+
 .tarjeta-clase.girada .tarjeta-interior {
     transform: rotateY(180deg);
 }
+
+/* CARAS */
 
 .cara {
     position: absolute;
@@ -237,36 +245,24 @@
     transform: rotateY(180deg);
 }
 
-.texto-reverso {
-    position: absolute;
-    top: 31%;
-    left: 9%;
-    right: 8%;
-    bottom: 7%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    color: white;
-    text-align: left;
-    font-size: clamp(13px, 1.35vw, 20px);
-    line-height: 1.35;
-    pointer-events: none;
+/* ELEVACIÓN Y SOMBRA */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .tarjeta-clase:hover {
+        transform: translateY(-9px);
+        filter: drop-shadow(0 10px 12px rgba(220, 65, 175, 0.4));
+    }
+
 }
 
-.texto-reverso p {
-    margin: 0;
-}
-
-.texto-reverso .niveles {
-    font-weight: 600;
-    margin-top: 12px;
-}
+/* ACCESIBILIDAD */
 
 .tarjeta-clase:focus-visible {
     outline: 3px solid #eca1d5;
     outline-offset: 5px;
 }
-
+    
 /* BOTON QUIERO EMPEZAR */
 
 .boton-empezar {
