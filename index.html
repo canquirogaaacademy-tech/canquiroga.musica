@@ -176,6 +176,8 @@
 
 /* TARJETAS */
 
+/* TARJETAS GIRATORIAS */
+
 .tarjetas-clases {
     position: absolute;
     top: 21%;
@@ -187,28 +189,82 @@
 }
 
 .tarjeta-clase {
+    position: relative;
     display: block;
     width: 100%;
     aspect-ratio: 1 / 1;
-    overflow: hidden;
+    padding: 0;
+    border: none;
     border-radius: 18px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: transparent;
+    perspective: 1200px;
+    cursor: pointer;
 }
 
-.tarjeta-clase img {
+.tarjeta-interior {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    transform-style: preserve-3d;
+    transition: transform 0.8s ease;
+}
+
+.tarjeta-clase.girada .tarjeta-interior {
+    transform: rotateY(180deg);
+}
+
+.cara {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 18px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.cara img {
     display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
 }
 
-.tarjeta-clase:hover {
-    transform: translateY(-10px) scale(1.04);
-    box-shadow: 0 10px 25px rgba(235, 120, 200, 0.35);
+.cara-trasera {
+    transform: rotateY(180deg);
 }
 
-.tarjeta-clase:active {
-    transform: scale(0.96);
+.texto-reverso {
+    position: absolute;
+    top: 31%;
+    left: 9%;
+    right: 8%;
+    bottom: 7%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: white;
+    text-align: left;
+    font-size: clamp(13px, 1.35vw, 20px);
+    line-height: 1.35;
+    pointer-events: none;
+}
+
+.texto-reverso p {
+    margin: 0;
+}
+
+.texto-reverso .niveles {
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+.tarjeta-clase:focus-visible {
+    outline: 3px solid #eca1d5;
+    outline-offset: 5px;
 }
 
 /* BOTON QUIERO EMPEZAR */
@@ -301,23 +357,69 @@
 
 <!-- SECCION MIS CLASES -->
 
-<section class="seccion-clases">
+<div class="tarjetas-clases">
 
-    <div class="tarjetas-clases">
+  <!-- TARJETA PIANO -->
+  <button class="tarjeta-clase" type="button"
+          aria-label="Ver clases de Piano" aria-pressed="false">
+    <div class="tarjeta-interior">
 
-        <a href="#contacto" class="tarjeta-clase">
-            <img src="piano-tarjeta.png" alt="Clases de Piano">
-        </a>
+      <div class="cara cara-frontal">
+        <img src="piano-tarjeta.png" alt="Clases de Piano">
+      </div>
 
-        <a href="#contacto" class="tarjeta-clase">
-            <img src="canto-tarjeta.png" alt="Clases de Canto">
-        </a>
-
-        <a href="#contacto" class="tarjeta-clase">
-            <img src="teoria-tarjeta.png" alt="Clases de Teoría Musical">
-        </a>
+      <div class="cara cara-trasera">
+        <img src="piano-reves.png" alt="">
+        <div class="texto-reverso">
+          <p>Aprenderemos de forma progresiva y dinámica todo lo necesario para desarrollar tus habilidades musicales: digitación, técnica, postura, lectura musical, recursos melódicos y armónicos, coordinación, expresión e interpretación.</p>
+          <p class="niveles">¡Todos los niveles y edades!</p>
+        </div>
+      </div>
 
     </div>
+  </button>
+
+  <!-- TARJETA CANTO -->
+  <button class="tarjeta-clase" type="button"
+          aria-label="Ver clases de Canto" aria-pressed="false">
+    <div class="tarjeta-interior">
+
+      <div class="cara cara-frontal">
+        <img src="canto-tarjeta.png" alt="Clases de Canto">
+      </div>
+
+      <div class="cara cara-trasera">
+        <img src="canto-reves.png" alt="">
+        <div class="texto-reverso">
+          <p>Descubriremos las posibilidades de tu voz trabajando técnica vocal, respiración, coordinación, afinación, extensión del registro, articulación, resonancia y expresión. Aprenderemos a cantar de manera saludable, libre y consciente, desarrollando tu propia identidad vocal.</p>
+          <p class="niveles">¡Todos los niveles y edades!</p>
+        </div>
+      </div>
+
+    </div>
+  </button>
+
+  <!-- TARJETA TEORÍA MUSICAL -->
+  <button class="tarjeta-clase" type="button"
+          aria-label="Ver clases de Teoría Musical" aria-pressed="false">
+    <div class="tarjeta-interior">
+
+      <div class="cara cara-frontal">
+        <img src="teoria-tarjeta.png" alt="Clases de Teoría Musical">
+      </div>
+
+      <div class="cara cara-trasera">
+        <img src="teoria-reves.png" alt="">
+        <div class="texto-reverso">
+          <p>Comprenderemos el lenguaje de la música desde sus fundamentos: lectura y escritura musical, ritmo, melodía, escalas, intervalos, acordes, tonalidades y armonía. Desarrollaremos el oído y los recursos necesarios para comprender, analizar y crear música.</p>
+          <p class="niveles">¡Todos los niveles y edades!</p>
+        </div>
+      </div>
+
+    </div>
+  </button>
+
+</div>
 
 </section>
 
@@ -350,5 +452,26 @@
     © 2026 Can Quiroga | Canto · Piano · Teoría Musical
   </footer>
 
+<script>
+  
+/* FUNCIONAMIENTO DE TARJETAS GIRATORIAS */
+
+document.querySelectorAll('.tarjeta-clase').forEach(tarjeta => {
+
+    tarjeta.addEventListener('click', () => {
+
+        const girada = tarjeta.classList.toggle('girada');
+
+        tarjeta.setAttribute(
+            'aria-pressed',
+            girada ? 'true' : 'false'
+        );
+
+    });
+
+});
+
+</script>
+  
 </body>
 </html>
